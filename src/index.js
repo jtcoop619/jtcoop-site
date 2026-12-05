@@ -40,8 +40,9 @@ async function handleFormSubmit(request, env) {
     return Response.json({ ok: false, error: 'Server email configuration missing.' }, { status: 500 });
   }
 
-  const fromAddress = env.CONTACT_FROM_EMAIL || 'JTCoop <alerts@jtcoop.com>';
+  const fromAddress = env.CONTACT_FROM_EMAIL || 'JTCoop <hello@jtcoop.com>';
   const toAddress = env.CONTACT_TO_EMAIL || 'hello@jtcoop.com';
+  const replyAddress = env.CONTACT_REPLY_TO_EMAIL || 'hello@jtcoop.com';
 
   // 1. Send internal notification to site owner
   const notifyRes = await sendResendEmail(env.RESEND_API_KEY, {
@@ -68,10 +69,11 @@ async function handleFormSubmit(request, env) {
   }
 
   // 2. Send confirmation auto-reply to the submitter (best-effort)
+  const safeName = escapeHtml(name);
   const autoReplyRes = await sendResendEmail(env.RESEND_API_KEY, {
     from: fromAddress,
     to: [email],
-    reply_to: toAddress,
+    reply_to: replyAddress,
     subject: 'We received your inquiry — JTCoop',
     text: [
       `Hi ${name},`,
@@ -82,6 +84,11 @@ async function handleFormSubmit(request, env) {
       'JTCoop',
       'https://jtcoop.com',
     ].join('\n'),
+    html: [
+      `<p>Hi ${safeName},</p>`,
+      '<p>Thank you for reaching out to JTCoop. We have received your inquiry and will review it and follow up with you shortly.</p>',
+      '<p>Best regards,<br>JTCoop<br><a href="https://jtcoop.com">jtcoop.com</a></p>',
+    ].join('\n'),
   });
 
   if (!autoReplyRes.ok) {
@@ -91,6 +98,15 @@ async function handleFormSubmit(request, env) {
 
   console.log(JSON.stringify({ event: 'submit_success', hasCompany: Boolean(company), autoReplySent: autoReplyRes.ok }));
   return Response.json({ ok: true }, { status: 200 });
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function sendResendEmail(apiKey, payload) {
