@@ -40,39 +40,66 @@ async function handleFormSubmit(request, env) {
     return Response.json({ ok: false, error: 'Server email configuration missing.' }, { status: 500 });
   }
 
-  const fromAddress = env.CONTACT_FROM_EMAIL || 'JTCoop Alerts <alerts@jtcoop.com>';
+  const fromAddress = env.CONTACT_FROM_EMAIL || 'JTCoop <alerts@jtcoop.com>';
   const toAddress = env.CONTACT_TO_EMAIL || 'hello@jtcoop.com';
 
-  const resendRes = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: fromAddress,
-      to: [toAddress],
-      reply_to: email,
-      subject: `New Inquiry from ${name}${company ? ` (${company})` : ''}`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        company ? `Company: ${company}` : null,
-        '',
-        'Message:',
-        message,
-      ]
-        .filter((line) => line !== null)
-        .join('\n'),
-    }),
+  // 1. Send internal notification to site owner
+  const notifyRes = await sendResendEmail(env.RESEND_API_KEY, {
+    from: fromAddress,
+    to: [toAddress],
+    reply_to: email,
+    subject: `New Inquiry from ${name}${company ? ` (${company})` : ''}`,
+    text: [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      company ? `Company: ${company}` : null,
+      '',
+      'Message:',
+      message,
+    ]
+      .filter((line) => line !== null)
+      .join('\n'),
   });
 
-  if (!resendRes.ok) {
-    const errText = await resendRes.text();
-    console.error(JSON.stringify({ event: 'resend_error', status: resendRes.status, detail: errText }));
+  if (!notifyRes.ok) {
+    const errText = await notifyRes.text();
+    console.error(JSON.stringify({ event: 'resend_notify_error', status: notifyRes.status, detail: errText }));
     return Response.json({ ok: false, error: 'Failed to deliver notification.' }, { status: 502 });
   }
 
-  console.log(JSON.stringify({ event: 'submit_success', hasCompany: Boolean(company) }));
+  // 2. Send confirmation auto-reply to the submitter (best-effort)
+  const autoReplyRes = await sendResendEmail(env.RESEND_API_KEY, {
+    from: fromAddress,
+    to: [email],
+    reply_to: toAddress,
+    subject: 'We received your inquiry — JTCoop',
+    text: [
+      `Hi ${name},`,
+      '',
+      'Thank you for reaching out to JTCoop. We have received your inquiry and will review it and follow up with you shortly.',
+      '',
+      'Best regards,',
+      'JTCoop',
+      'https://jtcoop.com',
+    ].join('\n'),
+  });
+
+  if (!autoReplyRes.ok) {
+    const replyErrText = await autoReplyRes.text();
+    console.warn(JSON.stringify({ event: 'resend_autoreply_error', status: autoReplyRes.status, detail: replyErrText }));
+  }
+
+  console.log(JSON.stringify({ event: 'submit_success', hasCompany: Boolean(company), autoReplySent: autoReplyRes.ok }));
   return Response.json({ ok: true }, { status: 200 });
+}
+
+function sendResendEmail(apiKey, payload) {
+  return fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
 }
