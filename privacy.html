@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy | JTCoop</title>
+    <meta name="description" content="Privacy Policy for JTCoop explaining how inquiry data and technical logs are handled.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --bg-primary: #050D14;
+        --bg-secondary: #08121C;
+        --bg-card: rgba(16, 17, 27, 0.72);
+        --accent-cyan: #06B6D4;
+        --accent-indigo: #6366F1;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --border-color: rgba(255, 255, 255, 0.08);
+        --glow-gradient: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        background-color: var(--bg-primary);
+        background-image: linear-gradient(180deg, #050D14 0%, #03070A 100%);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        min-height: 100vh;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100px;
+        left: 16px;
+        z-index: 1000;
+        padding: 12px 20px;
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        border: 2px solid var(--accent-cyan);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      .skip-link:focus { top: 16px; outline: none; }
+
+      a:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+      main:focus { outline: none; }
+
+      .container { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(5, 13, 20, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: var(--text-primary);
+      }
+
+      .logo-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--glow-gradient);
+        color: #FFFFFF;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+      nav a:hover { color: var(--text-primary); }
+
+      main { flex: 1; padding: 64px 0 80px; }
+
+      .label-tech {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+      .effective-date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 36px; }
+
+      .legal-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 36px;
+      }
+
+      h2 { font-size: 1.25rem; font-weight: 700; margin-top: 28px; margin-bottom: 10px; color: var(--text-primary); }
+      h2:first-child { margin-top: 0; }
+      p, ul { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 14px; }
+      ul { padding-left: 22px; }
+      li { margin-bottom: 8px; }
+      .legal-card a { color: var(--accent-cyan); text-decoration: underline; }
+
+      footer { padding: 36px 0; border-top: 1px solid var(--border-color); background-color: #03070A; }
+      .footer-layout { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+      .footer-copyright { font-size: 0.85rem; color: var(--text-muted); }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+      .footer-links a { font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; }
+      .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
+
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+      <div class="container nav-wrapper">
+        <a href="index.html" class="logo">
+          <span class="logo-badge" aria-hidden="true">JT</span>
+          <span>JTCoop</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="index.html">Back to Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container" tabindex="-1">
+      <span class="label-tech">Legal &amp; Compliance</span>
+      <h1>Privacy Policy</h1>
+      <p class="effective-date">Effective Date: December 4, 2026</p>
+
+      <div class="legal-card">
+        <h2>1. Overview</h2>
+        <p>JTCoop ("we", "our", or "us") respects your privacy. This Privacy Policy describes how we collect, use, and protect information submitted through <strong>jtcoop.com</strong>.</p>
+
+        <h2>2. Information We Collect</h2>
+        <p>When you submit our inquiry form, we collect the information you voluntarily provide:</p>
+        <ul>
+          <li>Full name</li>
+          <li>Email address</li>
+          <li>Company or organization name (optional)</li>
+          <li>Project details and inquiry message</li>
+        </ul>
+        <p>Our hosting infrastructure may also automatically record standard technical metadata (such as IP address, browser type, and request timestamps) for security, reliability, and performance monitoring.</p>
+
+        <h2>3. How We Use Information</h2>
+        <p>We use your submitted information strictly to:</p>
+        <ul>
+          <li>Review and respond to your inquiry.</li>
+          <li>Communicate regarding scheduling, scoping, or potential engagements.</li>
+          <li>Maintain the security and reliability of our website.</li>
+        </ul>
+        <p>We do <strong>not</strong> sell, rent, or trade your personal information to third parties, and we do not run third-party advertising trackers on this website.</p>
+
+        <h2>4. Infrastructure &amp; Service Providers</h2>
+        <p>To operate this website and deliver inquiries, we rely on the following infrastructure providers:</p>
+        <ul>
+          <li><strong>Cloudflare (Pages &amp; Workers):</strong> Hosts our website and processes form submissions securely at the edge.</li>
+          <li><strong>Resend:</strong> Delivers email notifications of inquiry form submissions.</li>
+          <li><strong>Google Fonts:</strong> Serves web typography assets.</li>
+        </ul>
+
+        <h2>5. Data Retention &amp; Your Rights</h2>
+        <p>We retain inquiry records only as long as necessary to respond to your request or fulfill ongoing business obligations. Depending on your jurisdiction (including California under CCPA/CPRA or the EEA/UK under GDPR), you may request access to, correction of, or deletion of your personal information.</p>
+
+        <h2>6. Contact Us</h2>
+        <p>To submit a privacy request or ask questions about this policy, please reach out through our <a href="index.html#contact">inquiry form</a> and note "Privacy Request" in your message.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-layout">
+        <div class="footer-copyright">&copy; 2026 JTCoop. All rights reserved.</div>
+        <nav class="footer-links" aria-label="Legal">
+          <a href="privacy.html" aria-current="page">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="accessibility.html">Accessibility</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

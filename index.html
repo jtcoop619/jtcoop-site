@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JTCoop | Strategic Technology &amp; Systems Advisory</title>
+    <meta name="description" content="Independent technology advisory, systems architecture, and digital execution for modern organizations.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --bg-primary: #050D14;
+        --bg-secondary: #08121C;
+        --bg-card: rgba(16, 17, 27, 0.72);
+        --bg-card-hover: rgba(22, 25, 41, 0.9);
+
+        --accent-cyan: #06B6D4;
+        --accent-indigo: #6366F1;
+        --error-color: #FCA5A5;
+        --error-border: #EF4444;
+
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --border-color: rgba(255, 255, 255, 0.08);
+        --border-color-hover: rgba(99, 102, 241, 0.4);
+        --glow-gradient: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+        --btn-gradient: linear-gradient(135deg, #4F46E5, #0E7490);
+
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --transition-base: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+
+      .skip-link {
+        position: absolute;
+        top: -100px;
+        left: 16px;
+        z-index: 1000;
+        padding: 12px 20px;
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        border: 2px solid var(--accent-cyan);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus { top: 16px; outline: none; }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--accent-cyan);
+        outline-offset: 3px;
+      }
+
+      main:focus { outline: none; }
+
+      body {
+        background-color: var(--bg-primary);
+        background-image: linear-gradient(180deg, #050D14 0%, #03070A 100%);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        min-height: 100vh;
+        overflow-x: hidden;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(5, 13, 20, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .nav-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 76px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--text-primary);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .logo-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--glow-gradient);
+        color: #FFFFFF;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+        transition: var(--transition-base);
+      }
+
+      .nav-links a:hover { color: var(--text-primary); }
+
+      .btn-nav {
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: var(--btn-gradient);
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+      }
+
+      /* Hero */
+      main { flex: 1; }
+
+      .hero {
+        padding: 96px 0 80px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        max-width: 780px;
+        margin-bottom: 20px;
+      }
+
+      .hero-sub {
+        font-size: 1.12rem;
+        color: var(--text-secondary);
+        max-width: 660px;
+        margin-bottom: 32px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 26px;
+        border-radius: 10px;
+        background: var(--btn-gradient);
+        color: #FFFFFF;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition-base);
+      }
+
+      .btn-primary:hover { transform: translateY(-1px); }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 26px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition-base);
+      }
+
+      .btn-secondary:hover { border-color: var(--border-color-hover); }
+
+      /* Capabilities */
+      .section {
+        padding: 80px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .section-heading {
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+
+      .section-sub {
+        color: var(--text-secondary);
+        max-width: 620px;
+        margin-bottom: 40px;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 28px;
+        transition: var(--transition-base);
+      }
+
+      .card:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--border-color-hover);
+      }
+
+      .card h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      /* Contact Section */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 48px;
+        align-items: start;
+      }
+
+      @media (max-width: 860px) {
+        .contact-grid { grid-template-columns: 1fr; }
+      }
+
+      .form-container {
+        position: relative;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 32px;
+      }
+
+      .form-group { margin-bottom: 20px; }
+
+      .form-label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+      }
+
+      .required-mark {
+        color: var(--accent-cyan);
+        margin-left: 2px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: rgba(5, 13, 20, 0.85);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        transition: border-color 0.2s ease;
+      }
+
+      .form-control::placeholder { color: var(--text-muted); }
+
+      .form-control[aria-invalid="true"] {
+        border-color: var(--error-border);
+      }
+
+      textarea.form-control {
+        min-height: 128px;
+        resize: vertical;
+      }
+
+      .form-error {
+        margin-top: 6px;
+        font-size: 0.85rem;
+        color: var(--error-color);
+        min-height: 1.2em;
+      }
+
+      .form-error:empty {
+        display: none;
+      }
+
+      .hp-field {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      .form-status {
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+        color: var(--error-color);
+      }
+
+      .form-status:empty { display: none; }
+
+      .btn-submit {
+        width: 100%;
+        padding: 14px 20px;
+        border: none;
+        border-radius: 10px;
+        background: var(--btn-gradient);
+        color: #FFFFFF;
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition-base);
+      }
+
+      .btn-submit:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .form-success-overlay {
+        display: none;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .form-success-overlay.active {
+        display: block;
+      }
+
+      .form-hidden {
+        display: none;
+      }
+
+      .success-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(6, 182, 212, 0.16);
+        border: 1px solid var(--accent-cyan);
+        color: var(--accent-cyan);
+        font-size: 1.4rem;
+        margin-bottom: 16px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 36px 0;
+        background-color: #03070A;
+      }
+
+      .footer-layout {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-copyright {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-links a {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--text-primary);
+        text-decoration: underline;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+      <div class="container nav-wrapper">
+        <a href="index.html" class="logo">
+          <span class="logo-badge" aria-hidden="true">JT</span>
+          <span>JTCoop</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#capabilities">Capabilities</a>
+          <a href="#contact" class="btn-nav">Get in Touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="hero">
+        <div class="container">
+          <span class="eyebrow">Technology &amp; Systems Advisory</span>
+          <h1>Practical architecture and execution for growing organizations.</h1>
+          <p class="hero-sub">
+            JTCoop partners with leadership and engineering teams to simplify complex systems, automate workflows, and ship reliable platforms.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Start a Conversation</a>
+            <a href="#capabilities" class="btn-secondary">Explore Capabilities</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section">
+        <div class="container">
+          <span class="eyebrow">Core Focus</span>
+          <h2 class="section-heading">How we help teams move faster</h2>
+          <p class="section-sub">Focused advisory and hands-on engineering without unnecessary overhead.</p>
+
+          <div class="cards-grid">
+            <article class="card">
+              <h3>Systems Architecture</h3>
+              <p>Clear technical roadmaps, cloud cost optimization, and pragmatic platform modernization.</p>
+            </article>
+            <article class="card">
+              <h3>Workflow Automation</h3>
+              <p>Connecting disparate tools and eliminating manual operational bottlenecks across teams.</p>
+            </article>
+            <article class="card">
+              <h3>AI &amp; Data Readiness</h3>
+              <p>Practical search, reporting, and applied AI workflows grounded in clean, reliable data.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container contact-grid">
+          <div>
+            <span class="eyebrow">Direct Intake</span>
+            <h2 class="section-heading">Initiate an Inquiry</h2>
+            <p class="section-sub">
+              Share a brief overview of what you're building or trying to solve. Inquiries go directly to JTCoop—no third-party brokers.
+            </p>
+          </div>
+
+          <div class="form-container">
+            <form id="consultationForm" novalidate>
+              <!-- Accessible Honeypot Field (hidden from users and screen readers) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-group">
+                <label for="fullName" class="form-label">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="fullName" name="name" autocomplete="name" class="form-control" placeholder="E.g. Jordan Taylor" required aria-required="true" aria-describedby="fullName-error">
+                <p id="fullName-error" class="form-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" class="form-control" placeholder="E.g. jordan@company.com" required aria-required="true" aria-describedby="email-error">
+                <p id="email-error" class="form-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="company" class="form-label">Company / Organization</label>
+                <input type="text" id="company" name="company" autocomplete="organization" class="form-control" placeholder="Optional">
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Project Details <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" class="form-control" placeholder="Briefly describe your goals, timeline, or challenges..." required aria-required="true" aria-describedby="message-error"></textarea>
+                <p id="message-error" class="form-error" role="alert"></p>
+              </div>
+
+              <div id="formStatus" class="form-status" role="alert" aria-live="polite"></div>
+
+              <button type="submit" id="submitBtn" class="btn-submit">Send Inquiry</button>
+            </form>
+
+            <div id="formSuccess" class="form-success-overlay" role="status" aria-live="polite" aria-hidden="true" tabindex="-1">
+              <div class="success-icon" aria-hidden="true">&#10003;</div>
+              <h3>Inquiry Received</h3>
+              <p>Thank you for reaching out. We will review your note and reply shortly.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-layout">
+        <div class="footer-copyright">&copy; 2026 JTCoop. All rights reserved.</div>
+        <nav class="footer-links" aria-label="Legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="accessibility.html">Accessibility</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('consultationForm');
+        const successOverlay = document.getElementById('formSuccess');
+        const submitBtn = document.getElementById('submitBtn');
+        const formStatus = document.getElementById('formStatus');
+
+        const fields = [
+          {
+            input: document.getElementById('fullName'),
+            errorEl: document.getElementById('fullName-error'),
+            validate: (val) => val.trim() ? '' : 'Please enter your full name.'
+          },
+          {
+            input: document.getElementById('email'),
+            errorEl: document.getElementById('email-error'),
+            validate: (val) => {
+              const trimmed = val.trim();
+              if (!trimmed) return 'Please enter your email address.';
+              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return 'Please enter a valid email address.';
+              return '';
+            }
+          },
+          {
+            input: document.getElementById('message'),
+            errorEl: document.getElementById('message-error'),
+            validate: (val) => val.trim() ? '' : 'Please include a brief description of your inquiry.'
+          }
+        ];
+
+        function validateField(field) {
+          const message = field.validate(field.input.value);
+          field.errorEl.textContent = message;
+          field.input.setAttribute('aria-invalid', message ? 'true' : 'false');
+          return !message;
+        }
+
+        fields.forEach((field) => {
+          field.input.addEventListener('blur', () => validateField(field));
+          field.input.addEventListener('input', () => {
+            if (field.input.getAttribute('aria-invalid') === 'true') {
+              validateField(field);
+            }
+          });
+        });
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          formStatus.textContent = '';
+
+          let firstInvalid = null;
+          fields.forEach((field) => {
+            const valid = validateField(field);
+            if (!valid && !firstInvalid) {
+              firstInvalid = field.input;
+            }
+          });
+
+          if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+
+          try {
+            const response = await fetch('/api/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                company: document.getElementById('company').value.trim(),
+                message: document.getElementById('message').value.trim(),
+                website: document.getElementById('website').value
+              })
+            });
+
+            const result = await response.json();
+            if (!response.ok || !result.ok) {
+              throw new Error(result.error || 'Unable to send your inquiry right now.');
+            }
+
+            form.classList.add('form-hidden');
+            successOverlay.classList.add('active');
+            successOverlay.setAttribute('aria-hidden', 'false');
+            successOverlay.focus();
+            form.reset();
+          } catch (err) {
+            formStatus.textContent = err.message || 'Something went wrong. Please try again.';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Inquiry';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms of Service | JTCoop</title>
+    <meta name="description" content="Terms of Service governing use of the JTCoop website at jtcoop.com.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --bg-primary: #050D14;
+        --bg-secondary: #08121C;
+        --bg-card: rgba(16, 17, 27, 0.72);
+        --accent-cyan: #06B6D4;
+        --accent-indigo: #6366F1;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --border-color: rgba(255, 255, 255, 0.08);
+        --glow-gradient: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        background-color: var(--bg-primary);
+        background-image: linear-gradient(180deg, #050D14 0%, #03070A 100%);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        min-height: 100vh;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100px;
+        left: 16px;
+        z-index: 1000;
+        padding: 12px 20px;
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        border: 2px solid var(--accent-cyan);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      .skip-link:focus { top: 16px; outline: none; }
+
+      a:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+      main:focus { outline: none; }
+
+      .container { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(5, 13, 20, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: var(--text-primary);
+      }
+
+      .logo-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--glow-gradient);
+        color: #FFFFFF;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+      nav a:hover { color: var(--text-primary); }
+
+      main { flex: 1; padding: 64px 0 80px; }
+
+      .label-tech {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+      .effective-date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 36px; }
+
+      .legal-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 36px;
+      }
+
+      h2 { font-size: 1.25rem; font-weight: 700; margin-top: 28px; margin-bottom: 10px; color: var(--text-primary); }
+      h2:first-child { margin-top: 0; }
+      p, ul { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 14px; }
+      ul { padding-left: 22px; }
+      li { margin-bottom: 8px; }
+      .legal-card a { color: var(--accent-cyan); text-decoration: underline; }
+
+      footer { padding: 36px 0; border-top: 1px solid var(--border-color); background-color: #03070A; }
+      .footer-layout { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+      .footer-copyright { font-size: 0.85rem; color: var(--text-muted); }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+      .footer-links a { font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; }
+      .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
+
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+      <div class="container nav-wrapper">
+        <a href="index.html" class="logo">
+          <span class="logo-badge" aria-hidden="true">JT</span>
+          <span>JTCoop</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="index.html">Back to Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container" tabindex="-1">
+      <span class="label-tech">Legal &amp; Compliance</span>
+      <h1>Terms of Service</h1>
+      <p class="effective-date">Effective Date: December 4, 2026</p>
+
+      <div class="legal-card">
+        <h2>1. Acceptance of Terms</h2>
+        <p>By accessing or using <strong>jtcoop.com</strong> (the "Site"), operated by JTCoop, you agree to be bound by these Terms of Service. If you do not agree, please discontinue use of the Site.</p>
+
+        <h2>2. Informational Purpose &amp; No Binding Engagement</h2>
+        <p>Content on this Site is provided for general informational purposes. Submitting an inquiry through the Site does not create a client relationship, binding service agreement, or non-disclosure obligation until a separate written agreement or NDA is mutually executed.</p>
+        <p>Please avoid submitting confidential, regulated, or proprietary information in the initial web inquiry form.</p>
+
+        <h2>3. Intellectual Property</h2>
+        <p>All text, graphics, design elements, and underlying source code on the Site are the property of JTCoop and are protected by applicable intellectual property laws.</p>
+
+        <h2>4. Acceptable Use</h2>
+        <p>You agree not to misuse the Site, attempt unauthorized access to our systems, submit automated spam through the inquiry form, or interfere with the normal operation of the Site.</p>
+
+        <h2>5. Disclaimer &amp; Limitation of Liability</h2>
+        <p>The Site is provided on an "as is" and "as available" basis without warranties of any kind. To the maximum extent permitted by law, JTCoop shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Site.</p>
+
+        <h2>6. Changes to These Terms</h2>
+        <p>We may update these Terms of Service from time to time. Continued use of the Site after updates are posted constitutes acceptance of the revised terms. Questions may be sent via our <a href="index.html#contact">inquiry form</a>.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-layout">
+        <div class="footer-copyright">&copy; 2026 JTCoop. All rights reserved.</div>
+        <nav class="footer-links" aria-label="Legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html" aria-current="page">Terms of Service</a>
+          <a href="accessibility.html">Accessibility</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
