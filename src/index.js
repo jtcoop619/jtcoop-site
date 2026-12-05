@@ -1,24 +1,29 @@
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
-  const jsonHeaders = { 'Content-Type': 'application/json' };
+    if (url.pathname === '/api/submit') {
+      if (request.method !== 'POST') {
+        return Response.json({ ok: false, error: 'Method not allowed' }, { status: 405 });
+      }
+      return handleFormSubmit(request, env);
+    }
 
+    return env.ASSETS.fetch(request);
+  },
+};
+
+async function handleFormSubmit(request, env) {
   let data;
   try {
     data = await request.json();
   } catch {
-    return new Response(JSON.stringify({ ok: false, error: 'Invalid JSON payload' }), {
-      status: 400,
-      headers: jsonHeaders,
-    });
+    return Response.json({ ok: false, error: 'Invalid JSON payload' }, { status: 400 });
   }
 
   // Honeypot check: silently succeed for bots without sending email
   if (data.website && String(data.website).trim() !== '') {
-    return new Response(JSON.stringify({ ok: true }), {
-      status: 200,
-      headers: jsonHeaders,
-    });
+    return Response.json({ ok: true }, { status: 200 });
   }
 
   const name = (data.name || '').trim();
@@ -27,17 +32,12 @@ export async function onRequestPost(context) {
   const message = (data.message || '').trim();
 
   if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return new Response(JSON.stringify({ ok: false, error: 'Missing or invalid required fields.' }), {
-      status: 400,
-      headers: jsonHeaders,
-    });
+    return Response.json({ ok: false, error: 'Missing or invalid required fields.' }, { status: 400 });
   }
 
   if (!env.RESEND_API_KEY) {
-    return new Response(JSON.stringify({ ok: false, error: 'Server email configuration missing.' }), {
-      status: 500,
-      headers: jsonHeaders,
-    });
+    console.error(JSON.stringify({ event: 'submit_error', reason: 'missing_resend_api_key' }));
+    return Response.json({ ok: false, error: 'Server email configuration missing.' }, { status: 500 });
   }
 
   const fromAddress = env.CONTACT_FROM_EMAIL || 'JTCoop Alerts <alerts@jtcoop.com>';
@@ -69,14 +69,10 @@ export async function onRequestPost(context) {
 
   if (!resendRes.ok) {
     const errText = await resendRes.text();
-    return new Response(JSON.stringify({ ok: false, error: 'Failed to deliver notification.', detail: errText }), {
-      status: 502,
-      headers: jsonHeaders,
-    });
+    console.error(JSON.stringify({ event: 'resend_error', status: resendRes.status, detail: errText }));
+    return Response.json({ ok: false, error: 'Failed to deliver notification.' }, { status: 502 });
   }
 
-  return new Response(JSON.stringify({ ok: true }), {
-    status: 200,
-    headers: jsonHeaders,
-  });
+  console.log(JSON.stringify({ event: 'submit_success', hasCompany: Boolean(company) }));
+  return Response.json({ ok: true }, { status: 200 });
 }
