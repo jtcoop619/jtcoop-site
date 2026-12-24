@@ -44,7 +44,6 @@ function checkRateLimit(map, key, maxRequests, windowMs, now) {
   timestamps.push(now);
   map.set(key, timestamps);
 
-  // Prevent unbounded map growth on long-lived isolates
   if (map.size > 1000) {
     for (const [k, list] of map.entries()) {
       const fresh = list.filter((ts) => now - ts < windowMs);
@@ -67,7 +66,7 @@ function countUrls(text) {
 async function handleFormSubmit(request, env, requestUrl) {
   const now = Date.now();
 
-  // 1. Strict Origin check (blocks direct cross-origin POST abuse while allowing same-origin browser & AI-agent form submits)
+  // 1. Strict Origin check
   const origin = request.headers.get('Origin') || '';
   if (!isAllowedOrigin(origin, requestUrl)) {
     console.warn(JSON.stringify({ event: 'submit_blocked', reason: 'invalid_origin', origin }));
@@ -122,12 +121,13 @@ async function handleFormSubmit(request, env, requestUrl) {
   const company = stripHeaderNewlines(String(data.company || ''));
   const tradeSpecialty = stripHeaderNewlines(String(data.trade_specialty || ''));
   const domainUrl = stripHeaderNewlines(String(data.domain_url || ''));
-  const contactInfo = stripHeaderNewlines(String(data.contact_info || data.email || ''));
+  const email = stripHeaderNewlines(String(data.email || data.contact_info || ''));
+  const phone = stripHeaderNewlines(String(data.phone || ''));
   const message = String(data.project_details || data.message || '').trim();
 
-  // 5. Required fields & length caps
-  if (!name || !contactInfo || !message) {
-    return Response.json({ ok: false, error: 'Missing required fields.' }, { status: 400 });
+  // 5. Required fields, email format, & length caps
+  if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return Response.json({ ok: false, error: 'Please provide your name, a valid email address, and project details.' }, { status: 400 });
   }
 
   if (
@@ -135,7 +135,8 @@ async function handleFormSubmit(request, env, requestUrl) {
     company.length > 160 ||
     tradeSpecialty.length > 60 ||
     domainUrl.length > 250 ||
-    contactInfo.length > 160 ||
+    email.length > 160 ||
+    phone.length > 40 ||
     message.length > 4000
   ) {
     return Response.json({ ok: false, error: 'One or more fields exceed the maximum allowed length.' }, { status: 400 });
@@ -147,8 +148,6 @@ async function handleFormSubmit(request, env, requestUrl) {
     return Response.json({ ok: true }, { status: 200 });
   }
 
-  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactInfo);
-
   if (!env.RESEND_API_KEY) {
     console.error(JSON.stringify({ event: 'submit_error', reason: 'missing_resend_api_key' }));
     return Response.json({ ok: false, error: 'Server email configuration missing.' }, { status: 500 });
@@ -159,29 +158,25 @@ async function handleFormSubmit(request, env, requestUrl) {
   const replyAddress = env.CONTACT_REPLY_TO_EMAIL || 'hello@jtcoop.com';
 
   // 7. Send internal notification to site owner
-  const notifyPayload = {
+  const notifyRes = await sendResendEmail(env.RESEND_API_KEY, {
     from: fromAddress,
     to: [toAddress],
+    reply_to: email,
     subject: `New Inquiry from ${name}${company ? ` (${company})` : ''}`,
     text: [
       `Name: ${name}`,
       company ? `Company: ${company}` : null,
       tradeSpecialty ? `Trade / Specialty: ${tradeSpecialty}` : null,
       domainUrl ? `Existing Domain URL: ${domainUrl}` : null,
-      `Phone or Email: ${contactInfo}`,
+      `Email: ${email}`,
+      phone ? `Phone: ${phone}` : null,
       '',
       'Project / Question Details:',
       message,
     ]
       .filter((line) => line !== null)
       .join('\n'),
-  };
-
-  if (isEmail) {
-    notifyPayload.reply_to = contactInfo;
-  }
-
-  const notifyRes = await sendResendEmail(env.RESEND_API_KEY, notifyPayload);
+  });
 
   if (!notifyRes.ok) {
     const errText = await notifyRes.text();
@@ -189,33 +184,35 @@ async function handleFormSubmit(request, env, requestUrl) {
     return Response.json({ ok: false, error: 'Failed to deliver notification.' }, { status: 502 });
   }
 
-  // 8. Send confirmation auto-reply when submitter provided an email, guarded against email-bombing
+  // 8. Send confirmation auto-reply to submitter letting them know their message was received
   let autoReplySent = false;
   const autoReplyEnabled = String(env.DISABLE_AUTO_REPLY || '').toLowerCase() !== 'true';
-  if (isEmail && autoReplyEnabled) {
-    const normalizedEmail = contactInfo.toLowerCase();
+  if (autoReplyEnabled) {
+    const normalizedEmail = email.toLowerCase();
     const canAutoReply = checkRateLimit(autoReplyLog, normalizedEmail, 1, RATE_LIMIT_WINDOW_MS, now);
 
     if (canAutoReply) {
       const safeName = escapeHtml(name);
       const autoReplyRes = await sendResendEmail(env.RESEND_API_KEY, {
         from: fromAddress,
-        to: [contactInfo],
+        to: [email],
         reply_to: replyAddress,
-        subject: 'We received your inquiry — JTCOOP.com',
+        subject: 'Message Received — JTCOOP.com',
         text: [
           `Hi ${name},`,
           '',
-          'Thank you for reaching out to JTCOOP.com. We have received your inquiry and will review it and follow up with you shortly.',
+          'This is a quick note to let you know your message was received by JTCOOP.com.',
+          'I will review your details and follow up with you shortly.',
           '',
           'Best regards,',
+          'Jason Theodore Cooper',
           'JTCOOP.com',
           'https://jtcoop.com',
         ].join('\n'),
         html: [
           `<p>Hi ${safeName},</p>`,
-          '<p>Thank you for reaching out to JTCOOP.com. We have received your inquiry and will review it and follow up with you shortly.</p>',
-          '<p>Best regards,<br>JTCOOP.com<br><a href="https://jtcoop.com">jtcoop.com</a></p>',
+          '<p>This is a quick note to let you know your message was received by <strong>JTCOOP.com</strong>. I will review your details and follow up with you shortly.</p>',
+          '<p>Best regards,<br>Jason Theodore Cooper<br><a href="https://jtcoop.com">JTCOOP.com</a></p>',
         ].join('\n'),
       });
 
@@ -229,7 +226,7 @@ async function handleFormSubmit(request, env, requestUrl) {
     }
   }
 
-  console.log(JSON.stringify({ event: 'submit_success', hasCompany: Boolean(company), hasTrade: Boolean(tradeSpecialty), autoReplySent }));
+  console.log(JSON.stringify({ event: 'submit_success', hasCompany: Boolean(company), hasPhone: Boolean(phone), hasTrade: Boolean(tradeSpecialty), autoReplySent }));
   return Response.json({ ok: true, autoReplySent }, { status: 200 });
 }
 

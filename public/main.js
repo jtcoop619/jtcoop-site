@@ -41,6 +41,7 @@
   const submitBtn = document.getElementById('submit-inquiry-btn');
   const statusRegion = document.getElementById('form-status');
   const confirmationCard = document.getElementById('form-confirmation');
+  const confirmationMessage = document.getElementById('confirmation-message');
   const summaryPre = document.getElementById('submission-summary');
   const resetBtn = document.getElementById('reset-form-btn');
 
@@ -70,7 +71,7 @@
       { id: 'contact-name', label: 'Please enter your name.' },
       { id: 'contact-company', label: 'Please enter your company name.' },
       { id: 'contact-trade', label: 'Please select your trade or specialty.' },
-      { id: 'contact-info', label: 'Please provide a phone number or email address.' },
+      { id: 'contact-email', label: 'Please enter your email address.' },
       { id: 'contact-details', label: 'Please share a few details about your project or question.' }
     ];
 
@@ -83,6 +84,14 @@
         if (!firstInvalid) firstInvalid = el;
       }
     });
+
+    const emailEl = document.getElementById('contact-email');
+    if (emailEl && emailEl.value.trim()) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+        showFieldError(emailEl, 'Please enter a valid email address.');
+        if (!firstInvalid) firstInvalid = emailEl;
+      }
+    }
 
     const domainEl = document.getElementById('contact-domain');
     if (domainEl) {
@@ -127,7 +136,8 @@
       company: document.getElementById('contact-company').value.trim(),
       trade_specialty: document.getElementById('contact-trade').value.trim(),
       domain_url: document.getElementById('contact-domain').value.trim(),
-      contact_info: document.getElementById('contact-info').value.trim(),
+      email: document.getElementById('contact-email').value.trim(),
+      phone: (document.getElementById('contact-phone') && document.getElementById('contact-phone').value.trim()) || '',
       project_details: document.getElementById('contact-details').value.trim(),
       website: (document.getElementById('website') && document.getElementById('website').value) || ''
     };
@@ -137,7 +147,8 @@
       'Company: ' + payload.company,
       'Trade / Specialty: ' + payload.trade_specialty,
       'Existing Domain: ' + (payload.domain_url || 'Not provided'),
-      'Phone or Email: ' + payload.contact_info,
+      'Email: ' + payload.email,
+      'Phone: ' + (payload.phone || 'Not provided'),
       'Details:',
       payload.project_details
     ].join('\n');
@@ -162,6 +173,12 @@
       const result = await res.json().catch(function () { return {}; });
       if (!res.ok || !result.ok) {
         throw new Error(result.error || 'Unable to send your inquiry right now. Please try again or email hello@jtcoop.com.');
+      }
+
+      if (confirmationMessage) {
+        confirmationMessage.textContent = result.autoReplySent
+          ? 'Your message has been received. We have sent a confirmation email to ' + payload.email + ' and will follow up shortly.'
+          : 'Your message has been received by JTCOOP.com. We will review your note and follow up shortly.';
       }
 
       if (summaryPre) summaryPre.textContent = summaryLines;

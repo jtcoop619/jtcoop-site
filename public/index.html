@@ -529,24 +529,44 @@
                   </div>
                 </div>
 
-                <!-- Phone or Email -->
-                <div>
-                  <label for="contact-info" class="block text-sm font-semibold text-ink-primary mb-1.5">
-                    Phone or Email <span class="text-copper-700" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-info"
-                    name="contact_info"
-                    autocomplete="email"
-                    required
-                    aria-required="true"
-                    aria-label="Phone number or email address"
-                    aria-describedby="contact-info-error"
-                    placeholder="(619) 555-0142 or you@yourcompany.com"
-                    class="form-field w-full px-3.5 py-2.5 bg-white border border-stoneborder rounded-sm text-sm text-ink-primary placeholder:text-slate-400"
-                  >
-                  <p id="contact-info-error" class="hidden mt-1.5 text-xs text-red-700" role="alert"></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Email -->
+                  <div>
+                    <label for="contact-email" class="block text-sm font-semibold text-ink-primary mb-1.5">
+                      Email <span class="text-copper-700" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      autocomplete="email"
+                      required
+                      aria-required="true"
+                      aria-label="Email address"
+                      aria-describedby="contact-email-error"
+                      placeholder="you@yourcompany.com"
+                      class="form-field w-full px-3.5 py-2.5 bg-white border border-stoneborder rounded-sm text-sm text-ink-primary placeholder:text-slate-400"
+                    >
+                    <p id="contact-email-error" class="hidden mt-1.5 text-xs text-red-700" role="alert"></p>
+                  </div>
+
+                  <!-- Phone (optional) -->
+                  <div>
+                    <label for="contact-phone" class="block text-sm font-semibold text-ink-primary mb-1.5">
+                      Phone <span class="font-normal text-ink-muted">(optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="contact-phone"
+                      name="phone"
+                      autocomplete="tel"
+                      aria-label="Phone number (optional)"
+                      aria-describedby="contact-phone-error"
+                      placeholder="(619) 555-0142"
+                      class="form-field w-full px-3.5 py-2.5 bg-white border border-stoneborder rounded-sm text-sm text-ink-primary placeholder:text-slate-400"
+                    >
+                    <p id="contact-phone-error" class="hidden mt-1.5 text-xs text-red-700" role="alert"></p>
+                  </div>
                 </div>
 
                 <!-- Project / Question Details -->
@@ -592,8 +612,8 @@
                   <h3 class="mt-1 font-display text-xl font-bold text-ink-primary">
                     Thanks for reaching out to JTCOOP.com.
                   </h3>
-                  <p class="mt-1.5 text-sm text-ink-secondary">
-                    Your inquiry has been delivered directly to JTCOOP.com. We will review your note and follow up shortly.
+                  <p id="confirmation-message" class="mt-1.5 text-sm text-ink-secondary">
+                    Your message has been received. We have sent a confirmation email to your inbox and will follow up shortly.
                   </p>
                 </div>
 
