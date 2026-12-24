@@ -193,15 +193,23 @@ async function handleFormSubmit(request, env, requestUrl) {
 
     if (canAutoReply) {
       const safeName = escapeHtml(name);
+      const safeCompany = company ? escapeHtml(company) : '';
+      const companyLineText = company ? ` regarding ${company}` : '';
+      const companyLineHtml = safeCompany ? ` regarding <strong>${safeCompany}</strong>` : '';
+
       const autoReplyRes = await sendResendEmail(env.RESEND_API_KEY, {
         from: fromAddress,
         to: [email],
         reply_to: replyAddress,
+        headers: {
+          'Auto-Submitted': 'auto-replied',
+          'X-Auto-Response-Suppress': 'OOF, AutoReply',
+        },
         subject: 'Message Received — JTCOOP.com',
         text: [
           `Hi ${name},`,
           '',
-          'This is a quick note to let you know your message was received by JTCOOP.com.',
+          `This is a quick note to let you know your message${companyLineText} was received by JTCOOP.com.`,
           'I will review your details and follow up with you shortly.',
           '',
           'Best regards,',
@@ -210,9 +218,17 @@ async function handleFormSubmit(request, env, requestUrl) {
           'https://jtcoop.com',
         ].join('\n'),
         html: [
-          `<p>Hi ${safeName},</p>`,
-          '<p>This is a quick note to let you know your message was received by <strong>JTCOOP.com</strong>. I will review your details and follow up with you shortly.</p>',
-          '<p>Best regards,<br>Jason Theodore Cooper<br><a href="https://jtcoop.com">JTCOOP.com</a></p>',
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>',
+          '<body style="margin:0;padding:24px;background-color:#F6F4EF;color:#161A1F;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;font-size:15px;line-height:1.6;">',
+          '<div style="max-width:560px;margin:0 auto;background-color:#FFFFFF;border:1px solid #DED9CF;padding:28px;">',
+          `<p style="margin:0 0 16px;">Hi ${safeName},</p>`,
+          `<p style="margin:0 0 16px;">This is a quick note to let you know your message${companyLineHtml} was received by <strong>JTCOOP.com</strong>. I will review your details and follow up with you shortly.</p>`,
+          '<p style="margin:0;color:#3F4852;">Best regards,<br><strong style="color:#161A1F;">Jason Theodore Cooper</strong><br><a href="https://jtcoop.com" style="color:#8F3E0B;text-decoration:underline;">JTCOOP.com</a></p>',
+          '</div>',
+          '</body>',
+          '</html>',
         ].join('\n'),
       });
 
