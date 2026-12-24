@@ -1,0 +1,199 @@
+/**
+ * JTCOOP.com — Progressive enhancement for mobile navigation
+ * and AI-agent-ready inquiry form wired to Cloudflare Worker /api/submit (Resend).
+ */
+(function () {
+  'use strict';
+
+  // Mobile navigation toggle (with Escape key dismissal)
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  function closeMobileMenu(restoreFocus) {
+    if (!menuToggle || !mobileMenu) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    mobileMenu.classList.add('hidden');
+    if (restoreFocus) menuToggle.focus();
+  }
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', function () {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        closeMobileMenu(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        closeMobileMenu(true);
+      }
+    });
+  }
+
+  // Inquiry form handling -> POST /api/submit
+  const form = document.getElementById('jtcoop-inquiry-form');
+  const submitBtn = document.getElementById('submit-inquiry-btn');
+  const statusRegion = document.getElementById('form-status');
+  const confirmationCard = document.getElementById('form-confirmation');
+  const summaryPre = document.getElementById('submission-summary');
+  const resetBtn = document.getElementById('reset-form-btn');
+
+  if (!form) return;
+
+  function clearFieldError(input) {
+    input.removeAttribute('aria-invalid');
+    const errEl = document.getElementById(input.id + '-error');
+    if (errEl) {
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+    }
+  }
+
+  function showFieldError(input, message) {
+    input.setAttribute('aria-invalid', 'true');
+    const errEl = document.getElementById(input.id + '-error');
+    if (errEl) {
+      errEl.textContent = message;
+      errEl.classList.remove('hidden');
+    }
+  }
+
+  function validateForm() {
+    let firstInvalid = null;
+    const requiredIds = [
+      { id: 'contact-name', label: 'Please enter your name.' },
+      { id: 'contact-company', label: 'Please enter your company name.' },
+      { id: 'contact-trade', label: 'Please select your trade or specialty.' },
+      { id: 'contact-info', label: 'Please provide a phone number or email address.' },
+      { id: 'contact-details', label: 'Please share a few details about your project or question.' }
+    ];
+
+    requiredIds.forEach(function (item) {
+      const el = document.getElementById(item.id);
+      if (!el) return;
+      clearFieldError(el);
+      if (!el.value || !el.value.trim()) {
+        showFieldError(el, item.label);
+        if (!firstInvalid) firstInvalid = el;
+      }
+    });
+
+    const domainEl = document.getElementById('contact-domain');
+    if (domainEl) {
+      clearFieldError(domainEl);
+      const raw = domainEl.value.trim();
+      if (raw) {
+        const normalized = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+        try {
+          const parsed = new URL(normalized);
+          if (!parsed.hostname.includes('.')) throw new Error('Invalid domain');
+          domainEl.value = normalized;
+        } catch (_) {
+          showFieldError(domainEl, 'Please enter a valid domain URL (for example, https://yourcompany.com).');
+          if (!firstInvalid) firstInvalid = domainEl;
+        }
+      }
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+    return true;
+  }
+
+  form.querySelectorAll('input, select, textarea').forEach(function (field) {
+    field.addEventListener('input', function () { clearFieldError(field); });
+    field.addEventListener('change', function () { clearFieldError(field); });
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (statusRegion) {
+      statusRegion.textContent = '';
+      statusRegion.classList.add('hidden');
+    }
+
+    if (!validateForm()) return;
+
+    const payload = {
+      name: document.getElementById('contact-name').value.trim(),
+      company: document.getElementById('contact-company').value.trim(),
+      trade_specialty: document.getElementById('contact-trade').value.trim(),
+      domain_url: document.getElementById('contact-domain').value.trim(),
+      contact_info: document.getElementById('contact-info').value.trim(),
+      project_details: document.getElementById('contact-details').value.trim(),
+      website: (document.getElementById('website') && document.getElementById('website').value) || ''
+    };
+
+    const summaryLines = [
+      'Name: ' + payload.name,
+      'Company: ' + payload.company,
+      'Trade / Specialty: ' + payload.trade_specialty,
+      'Existing Domain: ' + (payload.domain_url || 'Not provided'),
+      'Phone or Email: ' + payload.contact_info,
+      'Details:',
+      payload.project_details
+    ].join('\n');
+
+    const endpoint = form.getAttribute('action') || '/api/submit';
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await res.json().catch(function () { return {}; });
+      if (!res.ok || !result.ok) {
+        throw new Error(result.error || 'Unable to send your inquiry right now. Please try again or email hello@jtcoop.com.');
+      }
+
+      if (summaryPre) summaryPre.textContent = summaryLines;
+      form.classList.add('hidden');
+      if (confirmationCard) {
+        confirmationCard.classList.remove('hidden');
+        confirmationCard.focus();
+      }
+      form.reset();
+    } catch (err) {
+      if (statusRegion) {
+        statusRegion.textContent = err.message || 'Something went wrong. Please try again or email hello@jtcoop.com.';
+        statusRegion.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Inquiry';
+      }
+    }
+  });
+
+  if (resetBtn && confirmationCard) {
+    resetBtn.addEventListener('click', function () {
+      confirmationCard.classList.add('hidden');
+      form.classList.remove('hidden');
+      if (statusRegion) {
+        statusRegion.textContent = '';
+        statusRegion.classList.add('hidden');
+      }
+      const nameInput = document.getElementById('contact-name');
+      if (nameInput) nameInput.focus();
+    });
+  }
+})();
