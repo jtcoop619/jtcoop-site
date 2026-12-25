@@ -1,192 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Accessibility Statement | JTCoop</title>
-    <meta name="description" content="JTCoop commitment to digital accessibility and WCAG 2.1 Level AA compliance.">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Statement — JTCOOP.com</title>
+  <meta name="description" content="JTCOOP.com commitment to digital accessibility, WCAG 2.1 Level AA, ADA, and California Unruh Civil Rights Act compliance.">
+  <link rel="canonical" href="https://jtcoop.com/accessibility.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314181D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='15' fill='%23FFFFFF'%3EJT%3C/text%3E%3Crect x='6' y='25' width='20' height='2.5' fill='%23E07C38'/%3E%3C/svg%3E">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-      :root {
-        --bg-primary: #050D14;
-        --bg-secondary: #08121C;
-        --bg-card: rgba(16, 17, 27, 0.72);
-        --accent-cyan: #06B6D4;
-        --accent-indigo: #6366F1;
-        --text-primary: #F8FAFC;
-        --text-secondary: #CBD5E1;
-        --text-muted: #94A3B8;
-        --border-color: rgba(255, 255, 255, 0.08);
-        --glow-gradient: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
-        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stonebg: '#F6F4EF',
+            stoneborder: '#DED9CF',
+            charcoal: {
+              950: '#0F1317',
+              900: '#14181D',
+              800: '#1C222A',
+              700: '#2A323C',
+            },
+            ink: {
+              primary: '#161A1F',
+              secondary: '#3F4852',
+              muted: '#525B66',
+            },
+            copper: {
+              400: '#E58A49',
+              500: '#C9611A',
+              600: '#A84A0E',
+              700: '#8F3E0B',
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html { scroll-behavior: smooth; }
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-stonebg text-ink-primary antialiased min-h-screen flex flex-col">
 
-      body {
-        background-color: var(--bg-primary);
-        background-image: linear-gradient(180deg, #050D14 0%, #03070A 100%);
-        color: var(--text-primary);
-        font-family: var(--font-sans);
-        min-height: 100vh;
-        line-height: 1.7;
-        -webkit-font-smoothing: antialiased;
-        display: flex;
-        flex-direction: column;
-      }
+  <!-- Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-charcoal-900 focus:text-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium">
+    Skip to main content
+  </a>
 
-      .skip-link {
-        position: absolute;
-        top: -100px;
-        left: 16px;
-        z-index: 1000;
-        padding: 12px 20px;
-        background: var(--bg-secondary);
-        color: var(--text-primary);
-        border: 2px solid var(--accent-cyan);
-        border-radius: 8px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        text-decoration: none;
-      }
-      .skip-link:focus { top: 16px; outline: none; }
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-charcoal-900/95 backdrop-blur-sm border-b border-charcoal-700">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-baseline gap-0.5 font-display text-lg font-bold tracking-tight text-white">
+        <span>JTCOOP</span><span class="text-copper-400">.com</span>
+      </a>
 
-      a:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
-      main:focus { outline: none; }
-
-      .container { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 24px; }
-
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: rgba(5, 13, 20, 0.85);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border-color);
-      }
-
-      .nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 72px; }
-
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 800;
-        font-size: 1.2rem;
-        text-decoration: none;
-        color: var(--text-primary);
-      }
-
-      .logo-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
-        background: var(--glow-gradient);
-        color: #FFFFFF;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-      }
-
-      nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-      nav a:hover { color: var(--text-primary); }
-
-      main { flex: 1; padding: 64px 0 80px; }
-
-      .label-tech {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--accent-cyan);
-        display: block;
-        margin-bottom: 10px;
-      }
-
-      h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-      .effective-date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 36px; }
-
-      .legal-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 16px;
-        padding: 36px;
-      }
-
-      h2 { font-size: 1.25rem; font-weight: 700; margin-top: 28px; margin-bottom: 10px; color: var(--text-primary); }
-      h2:first-child { margin-top: 0; }
-      p, ul { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 14px; }
-      ul { padding-left: 22px; }
-      li { margin-bottom: 8px; }
-      .legal-card a { color: var(--accent-cyan); text-decoration: underline; }
-
-      footer { padding: 36px 0; border-top: 1px solid var(--border-color); background-color: #03070A; }
-      .footer-layout { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-      .footer-copyright { font-size: 0.85rem; color: var(--text-muted); }
-      .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-      .footer-links a { font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; }
-      .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
-
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    </style>
-  </head>
-  <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    <header>
-      <div class="container nav-wrapper">
-        <a href="index.html" class="logo">
-          <span class="logo-badge" aria-hidden="true">JT</span>
-          <span>JTCoop</span>
+      <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="index.html#the-who" class="hover:text-white transition-colors">The Who</a>
+        <a href="index.html#the-why" class="hover:text-white transition-colors">The Why</a>
+        <a href="index.html#the-what" class="hover:text-white transition-colors">The What</a>
+        <a href="index.html#inquire" class="inline-flex items-center px-4 py-2 bg-copper-600 hover:bg-copper-500 text-white text-sm font-semibold rounded-sm transition-colors">
+          Get Started
         </a>
-        <nav aria-label="Primary">
-          <a href="index.html">Back to Home</a>
+      </nav>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="sm:hidden inline-flex items-center justify-center p-2 text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-400"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden sm:hidden border-t border-charcoal-700 bg-charcoal-900 px-6 py-4 space-y-3 text-sm font-medium text-slate-200">
+      <a href="index.html#the-who" class="block py-1 hover:text-white">The Who</a>
+      <a href="index.html#the-why" class="block py-1 hover:text-white">The Why</a>
+      <a href="index.html#the-what" class="block py-1 hover:text-white">The What</a>
+      <a href="index.html#inquire" class="block mt-2 text-center px-4 py-2.5 bg-copper-600 hover:bg-copper-500 text-white font-semibold rounded-sm">
+        Get Started
+      </a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="flex-1">
+
+    <!-- Page Header Band -->
+    <section class="surface-grain bg-charcoal-900 text-white border-b border-charcoal-700">
+      <div class="relative max-w-5xl mx-auto px-6 py-14 sm:py-20">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-copper-400">
+          Digital Inclusion &middot; WCAG 2.1 AA &amp; California Unruh Act
+        </p>
+        <h1 class="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.1] text-white">
+          Accessibility Statement
+        </h1>
+        <p class="mt-4 font-mono text-xs text-slate-400">
+          Last Updated: December 2026 &middot; JTCOOP.com
+        </p>
+      </div>
+    </section>
+
+    <!-- Document Body -->
+    <section class="surface-grain py-14 sm:py-20">
+      <div class="relative max-w-5xl mx-auto px-6">
+        <article class="bg-white border border-stoneborder rounded-sm p-7 sm:p-10 space-y-8 text-base leading-[1.78] text-ink-secondary">
+
+          <div>
+            <h2 class="font-display text-xl font-bold tracking-[-0.015em] text-ink-primary mb-3">1. Our Commitment</h2>
+            <p>
+              <strong class="text-ink-primary font-semibold">JTCOOP.com</strong> is committed to ensuring digital accessibility for people with disabilities. We continuously work to improve the user experience for everyone and apply relevant accessibility standards, including the Americans with Disabilities Act (ADA) and the California Unruh Civil Rights Act.
+            </p>
+          </div>
+
+          <div class="border-t border-stoneborder pt-7">
+            <h2 class="font-display text-xl font-bold tracking-[-0.015em] text-ink-primary mb-3">2. Conformance Standard</h2>
+            <p class="mb-3">
+              We aim to conform to the <strong class="text-ink-primary font-semibold">Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong>. Key measures implemented on <strong class="text-ink-primary font-semibold">JTCOOP.com</strong> include:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Semantic HTML landmarks (<code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">&lt;header&gt;</code>, <code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">&lt;nav&gt;</code>, <code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">&lt;main&gt;</code>, <code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">&lt;footer&gt;</code>) and logical heading hierarchy.</li>
+              <li>A "Skip to main content" link and high-visibility keyboard focus indicators across all interactive elements.</li>
+              <li>Explicit form labels, <code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">autocomplete</code> attributes, inline validation with <code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">aria-invalid</code> / <code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">aria-describedby</code>, and screen-reader status announcements.</li>
+              <li>Color contrast tuned to meet WCAG 2.1 AA ratios across both light and dark sections, plus automatic support for <code class="font-mono text-xs bg-stonebg px-1.5 py-0.5 rounded-sm">prefers-reduced-motion</code>.</li>
+              <li>Non-intrusive honeypot and server-side spam protection without visual puzzle CAPTCHAs.</li>
+            </ul>
+          </div>
+
+          <div class="border-t border-stoneborder pt-7">
+            <h2 class="font-display text-xl font-bold tracking-[-0.015em] text-ink-primary mb-3">3. Feedback &amp; Assistance</h2>
+            <p>
+              If you encounter any accessibility barriers while using <strong class="text-ink-primary font-semibold">JTCOOP.com</strong> or need information in an alternative format, please email <a href="mailto:hello@jtcoop.com?subject=Accessibility%20Feedback%20%E2%80%94%20JTCOOP.com" class="underline underline-offset-2 text-copper-700 hover:text-ink-primary font-medium">hello@jtcoop.com</a> or let us know via our <a href="index.html#inquire" class="underline underline-offset-2 text-copper-700 hover:text-ink-primary font-medium">inquiry form</a> and include "Accessibility Feedback" in your message.
+            </p>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal-900 text-slate-300 border-t border-charcoal-700">
+    <div class="max-w-5xl mx-auto px-6 py-10 space-y-6 text-sm">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <a href="index.html" class="font-display font-bold text-white">
+            JTCOOP<span class="text-copper-400">.com</span>
+          </a>
+        </div>
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.12em]">
+          <a href="index.html#the-who" class="hover:text-white transition-colors">The Who</a>
+          <a href="index.html#the-why" class="hover:text-white transition-colors">The Why</a>
+          <a href="index.html#the-what" class="hover:text-white transition-colors">The What</a>
+          <a href="index.html#inquire" class="text-copper-400 hover:text-white transition-colors">Inquire</a>
         </nav>
       </div>
-    </header>
 
-    <main id="main-content" class="container" tabindex="-1">
-      <span class="label-tech">Digital Inclusion</span>
-      <h1>Accessibility Statement</h1>
-      <p class="effective-date">Last Updated: December 4, 2026</p>
-
-      <div class="legal-card">
-        <h2>1. Our Commitment</h2>
-        <p>JTCoop is committed to ensuring digital accessibility for people with disabilities. We continuously work to improve the user experience for everyone and apply relevant accessibility standards.</p>
-
-        <h2>2. Conformance Standard</h2>
-        <p>We aim to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong>. Key measures implemented on <strong>jtcoop.com</strong> include:</p>
-        <ul>
-          <li>Semantic HTML landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>) and logical heading hierarchy.</li>
-          <li>A "Skip to main content" link and visible keyboard focus indicators across all interactive elements.</li>
-          <li>Explicit form labels, <code>autocomplete</code> attributes, inline validation with <code>aria-invalid</code> / <code>aria-describedby</code>, and screen-reader status announcements.</li>
-          <li>Color contrast tuned to meet WCAG AA ratios and support for <code>prefers-reduced-motion</code>.</li>
-          <li>Non-intrusive honeypot spam protection without visual puzzle CAPTCHAs.</li>
-        </ul>
-
-        <h2>3. Feedback &amp; Assistance</h2>
-        <p>If you encounter any accessibility barriers while using <strong>jtcoop.com</strong> or need information in an alternative format, please let us know via our <a href="index.html#contact">inquiry form</a> and include "Accessibility Feedback" in your message.</p>
-      </div>
-    </main>
-
-    <footer>
-      <div class="container footer-layout">
-        <div class="footer-copyright">&copy; 2026 JTCoop. All rights reserved.</div>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-          <a href="accessibility.html" aria-current="page">Accessibility</a>
+      <div class="pt-6 border-t border-charcoal-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-300">
+        <p>No tracking cookies &middot; WCAG 2.1 AA &amp; California Privacy Compliant</p>
+        <nav aria-label="Legal and compliance" class="flex flex-wrap items-center gap-5">
+          <a href="privacy.html" class="underline underline-offset-4 hover:text-white transition-colors">Privacy Policy</a>
+          <a href="terms.html" class="underline underline-offset-4 hover:text-white transition-colors">Terms of Service</a>
+          <a href="accessibility.html" aria-current="page" class="text-white font-semibold underline underline-offset-4">Accessibility</a>
         </nav>
       </div>
-    </footer>
-  </body>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
 </html>
