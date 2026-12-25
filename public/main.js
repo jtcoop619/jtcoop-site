@@ -65,6 +65,22 @@
     }
   }
 
+  function formatPhoneInput(rawValue) {
+    const trimmed = rawValue.trim();
+    if (!trimmed) return '';
+    // Preserve explicit international numbers starting with +
+    if (trimmed.startsWith('+')) {
+      return '+' + trimmed.slice(1).replace(/[^\d\s().-]/g, '');
+    }
+    let digits = trimmed.replace(/\D/g, '');
+    if (digits.length === 11 && digits.startsWith('1')) {
+      digits = digits.slice(1);
+    }
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 6) return '(' + digits.slice(0, 3) + ') ' + digits.slice(3);
+    return '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6, 10);
+  }
+
   function validateForm() {
     let firstInvalid = null;
     const requiredIds = [
@@ -93,6 +109,21 @@
       }
     }
 
+    const phoneEl = document.getElementById('contact-phone');
+    if (phoneEl) {
+      clearFieldError(phoneEl);
+      const rawPhone = phoneEl.value.trim();
+      if (rawPhone) {
+        const digitCount = rawPhone.replace(/\D/g, '').length;
+        if (digitCount < 10 || digitCount > 15) {
+          showFieldError(phoneEl, 'Please enter a valid 10-digit phone number, or leave it blank.');
+          if (!firstInvalid) firstInvalid = phoneEl;
+        } else {
+          phoneEl.value = formatPhoneInput(rawPhone);
+        }
+      }
+    }
+
     const domainEl = document.getElementById('contact-domain');
     if (domainEl) {
       clearFieldError(domainEl);
@@ -115,6 +146,19 @@
       return false;
     }
     return true;
+  }
+
+  const phoneInput = document.getElementById('contact-phone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function () {
+      const formatted = formatPhoneInput(phoneInput.value);
+      if (phoneInput.value !== formatted) {
+        phoneInput.value = formatted;
+      }
+    });
+    phoneInput.addEventListener('blur', function () {
+      phoneInput.value = formatPhoneInput(phoneInput.value);
+    });
   }
 
   form.querySelectorAll('input, select, textarea').forEach(function (field) {

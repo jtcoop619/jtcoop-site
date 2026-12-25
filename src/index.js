@@ -122,7 +122,20 @@ async function handleFormSubmit(request, env, requestUrl) {
   const tradeSpecialty = stripHeaderNewlines(String(data.trade_specialty || ''));
   const domainUrl = stripHeaderNewlines(String(data.domain_url || ''));
   const email = stripHeaderNewlines(String(data.email || data.contact_info || ''));
-  const phone = stripHeaderNewlines(String(data.phone || ''));
+  const rawPhone = stripHeaderNewlines(String(data.phone || ''));
+  let phone = rawPhone;
+  if (rawPhone) {
+    const phoneDigits = rawPhone.replace(/\D/g, '');
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      return Response.json({ ok: false, error: 'Please enter a valid 10-digit phone number, or leave it blank.' }, { status: 400 });
+    }
+    if (!rawPhone.startsWith('+')) {
+      const normalizedDigits = phoneDigits.length === 11 && phoneDigits.startsWith('1') ? phoneDigits.slice(1) : phoneDigits;
+      if (normalizedDigits.length === 10) {
+        phone = `(${normalizedDigits.slice(0, 3)}) ${normalizedDigits.slice(3, 6)}-${normalizedDigits.slice(6)}`;
+      }
+    }
+  }
   const message = String(data.project_details || data.message || '').trim();
 
   // 5. Required fields, email format, & length caps
