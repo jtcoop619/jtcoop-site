@@ -240,7 +240,7 @@
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Inquiry';
+        submitBtn.textContent = 'Submit';
       }
     }
   });
