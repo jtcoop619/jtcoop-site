@@ -12,6 +12,40 @@ const MAX_URLS_IN_MESSAGE = 2;
 const ipRequestLog = new Map();
 const autoReplyLog = new Map();
 
+const CANONICAL_HOST = 'jtcoop.com';
+const REDIRECT_HOSTS = new Set(['www.jtcoop.com']);
+
+function getCanonicalRedirectUrl(url) {
+  let needsRedirect = false;
+  const target = new URL(url.toString());
+
+  // 1. Consolidate www.jtcoop.com -> https://jtcoop.com
+  if (REDIRECT_HOSTS.has(target.hostname.toLowerCase())) {
+    target.protocol = 'https:';
+    target.hostname = CANONICAL_HOST;
+    needsRedirect = true;
+  }
+
+  // 2. Standardize clean URLs (no /index.html, no .html extension, no trailing slash on subpages)
+  let pathname = target.pathname;
+  if (pathname === '/index.html' || pathname === '/index') {
+    pathname = '/';
+    needsRedirect = true;
+  } else if (pathname.endsWith('.html')) {
+    pathname = pathname.slice(0, -5) || '/';
+    needsRedirect = true;
+  }
+
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    pathname = pathname.replace(/\/+$/, '') || '/';
+    needsRedirect = true;
+  }
+
+  if (!needsRedirect) return null;
+  target.pathname = pathname;
+  return target.toString();
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -21,6 +55,13 @@ export default {
         return Response.json({ ok: false, error: 'Method not allowed' }, { status: 405 });
       }
       return handleFormSubmit(request, env, url);
+    }
+
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const redirectTo = getCanonicalRedirectUrl(url);
+      if (redirectTo) {
+        return Response.redirect(redirectTo, 301);
+      }
     }
 
     return env.ASSETS.fetch(request);
